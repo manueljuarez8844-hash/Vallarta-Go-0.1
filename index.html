@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vallarta GO</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- TensorFlow.js y Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+
+    <!-- Pantalla Principal: Mapa -->
+    <div id="map"></div>
+
+    <!-- UI Flotante: Puntos y Nivel -->
+    <div class="hud-top">
+        <div class="player-stats">
+            <span id="player-level">Nv. 1</span>
+            <span id="player-xp">0 XP</span>
+        </div>
+    </div>
+
+    <!-- Botón de Menú -->
+    <button id="menu-btn" class="floating-btn top-left">☰</button>
+
+    <!-- Botón de Centrar GPS -->
+    <button id="gps-btn" class="floating-btn bottom-right">📍</button>
+
+    <!-- Menú Desplegable -->
+    <div id="side-menu" class="side-menu hidden">
+        <button id="close-menu" class="close-btn">✕</button>
+        <h2>VALLARTA GO</h2>
+        <button class="menu-item" onclick="app.showCollection()">📚 Mi Colección</button>
+        <button class="menu-item" onclick="app.showCategories()">🏆 Categorías</button>
+        <button class="menu-item" onclick="app.toggleSound()">🔊 Sonido: <span id="sound-status">ON</span></button>
+        <button class="menu-item" onclick="app.resetProgress()" style="color: #ff4444;">⚠️ Reiniciar Progreso</button>
+    </div>
+
+    <!-- Modal de Escáner (Cámara) -->
+    <div id="scanner-modal" class="modal hidden">
+        <div class="modal-content scanner-content">
+            <button id="close-scanner" class="close-btn-modal">✕</button>
+            <h3 id="scanner-target">Escaneando...</h3>
+            <div class="camera-container">
+                <div id="webcam-container"></div>
+                <div id="scan-overlay" class="scan-overlay"></div>
+            </div>
+            <p id="scanner-feedback" class="scanner-feedback">Apunta la cámara al lugar seleccionado</p>
+            <div class="confidence-bar">
+                <div id="confidence-fill" class="confidence-fill"></div>
+            </div>
+            <p id="confidence-text">Confianza: 0%</p>
+        </div>
+    </div>
+
+    <!-- Modal de Descubrimiento / Ficha Histórica -->
+    <div id="discovery-modal" class="modal hidden">
+        <div class="modal-content discovery-content">
+            <div class="reward-animation">🎉</div>
+            <h2 id="discovery-title">¡Lugar Descubierto!</h2>
+            <img id="discovery-img" src="" alt="Lugar" class="discovery-img">
+            <span id="discovery-category" class="badge">COMÚN</span>
+            <p id="discovery-desc" class="history-text"></p>
+            <div class="history-details">
+                <p><strong>Importancia:</strong> <span id="discovery-importance"></span></p>
+                <p><strong>Dato Curioso:</strong> <span id="discovery-fact"></span></p>
+            </div>
+            <div class="xp-reward">+<span id="xp-gained">50</span> XP</div>
+            <button id="close-discovery" class="primary-btn">¡Genial!</button>
+        </div>
+    </div>
+
+    <!-- Modal de Colección -->
+    <div id="collection-modal" class="modal hidden">
+        <div class="modal-content collection-content">
+            <button id="close-collection" class="close-btn-modal">✕</button>
+            <h2>Mi Colección</h2>
+            <div id="collection-grid" class="collection-grid"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Datos -->
+    <script src="data.js"></script>
+    <!-- Lógica Principal -->
+    <script src="app.js"></script>
+</body>
+</html>
